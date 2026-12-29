@@ -267,7 +267,7 @@ class ModulMapperTest {
       assertThat(actual.getSozialdienstkontakt().getN()).isEqualTo("N");
       assertThat(actual.getSozialdienstkontakt().getDatum()).isNull();
       assertThat(actual.getStudienteilnahme().getNU())
-          .isEqualTo(de.basisdatensatz.obds.v3.DatumNUTyp.NeinOderUnbekannt.N);
+          .isEqualTo(de.basisdatensatz.obds.v3.NeinOderUnbekannt.N);
     }
 
     @Test
@@ -280,7 +280,7 @@ class ModulMapperTest {
 
       assertThat(actual.getSozialdienstkontakt()).isNull();
       assertThat(actual.getStudienteilnahme().getNU())
-          .isEqualTo(de.basisdatensatz.obds.v3.DatumNUTyp.NeinOderUnbekannt.U);
+          .isEqualTo(de.basisdatensatz.obds.v3.NeinOderUnbekannt.U);
     }
   }
 

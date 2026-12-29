@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<oBDS xmlns="http://www.basisdatensatz.de/oBDS/XML" Schema_Version="3.1.0">
+  <Absender Absender_ID="UKER" Software_ID="obds2-to-obds3" Software_Version="unknown" Installations_ID="2.9.2">
+    <Bezeichnung>UKER</Bezeichnung>
+    <Anschrift>Maximiliansplatz 2, 91054 Erlangen</Anschrift>
+  </Absender>
+  <Meldedatum>2022-07-28</Meldedatum>
+  <Menge_Patient>
+    <Patient Patient_ID="1055555999">
+      <Patienten_Stammdaten>
+        <Versichertendaten_PKV>
+          <IKNR>950123456</IKNR>
+          <PKV_Versichertennummer>123456789</PKV_Versichertennummer>
+        </Versichertendaten_PKV>
+        <Nachname>Doe</Nachname>
+        <Vornamen>John</Vornamen>
+        <Geschlecht>M</Geschlecht>
+        <Geburtsdatum Datumsgenauigkeit="E">1900-09-11</Geburtsdatum>
+        <Adresse>
+          <Strasse>Johnstr. 7</Strasse>
+          <Land>DE</Land>
+          <PLZ>91000</PLZ>
+          <Ort>Johncity</Ort>
+        </Adresse>
+      </Patienten_Stammdaten>
+      <DKKR_Patienten_Stammdaten>
+        <DKKR_Einwilligung>1</DKKR_Einwilligung>
+        <DKKR_Ort_der_Geburt>
+          <Land>DE</Land>
+          <PLZ>91000</PLZ>
+          <Ort>Johncity</Ort>
+        </DKKR_Ort_der_Geburt>
+        <DKKR_Syndrom_Status>
+          <DKKR_Menge_Syndrom>
+            <DKKR_Syndrom>
+              <DKKR_Syndrom_Name>Li-Fraumeni-Syndrom</DKKR_Syndrom_Name>
+              <DKKR_Menge_Gen>
+                <DKKR_Gen_Name>TP53</DKKR_Gen_Name>
+                <DKKR_Gen_Name>CHEK2</DKKR_Gen_Name>
+              </DKKR_Menge_Gen>
+            </DKKR_Syndrom>
+          </DKKR_Menge_Syndrom>
+        </DKKR_Syndrom_Status>
+      </DKKR_Patienten_Stammdaten>
+      <Menge_Meldung>
+        <Meldung Meldung_ID="0_77728" Melder_ID="N">
+          <Meldebegruendung>I</Meldebegruendung>
+          <Eigene_Leistung>J</Eigene_Leistung>
+          <Tumorzuordnung Tumor_ID="1">
+            <Primaertumor_ICD>
+              <Code>C61.0</Code>
+              <Version>10 2021 GM</Version>
+            </Primaertumor_ICD>
+            <Diagnosedatum Datumsgenauigkeit="E">2021-03-18</Diagnosedatum>
+            <Seitenlokalisation>T</Seitenlokalisation>
+            <Morphologie_ICD_O_4>
+              <Code>81400/3</Code>
+              <Version>40</Version>
+            </Morphologie_ICD_O_4>
+          </Tumorzuordnung>
+          <Verlauf Verlauf_ID="77728">
+            <Meldeanlass>statusaenderung</Meldeanlass>
+            <Untersuchungsdatum_Verlauf>2021-08-26</Untersuchungsdatum_Verlauf>
+            <Gesamtbeurteilung_Tumorstatus>P</Gesamtbeurteilung_Tumorstatus>
+            <Verlauf_Lokaler_Tumorstatus>K</Verlauf_Lokaler_Tumorstatus>
+            <Verlauf_Tumorstatus_Lymphknoten>K</Verlauf_Tumorstatus_Lymphknoten>
+            <Verlauf_Tumorstatus_Fernmetastasen>R</Verlauf_Tumorstatus_Fernmetastasen>
+            <Menge_FM>
+              <Fernmetastase>
+                <Diagnosedatum Datumsgenauigkeit="E">2021-08-26</Diagnosedatum>
+                <Lokalisation>OSS</Lokalisation>
+              </Fernmetastase>
+              <Fernmetastase>
+                <Diagnosedatum Datumsgenauigkeit="E">2021-02-23</Diagnosedatum>
+                <Lokalisation>LYM</Lokalisation>
+              </Fernmetastase>
+              <Fernmetastase>
+                <Diagnosedatum Datumsgenauigkeit="E">2021-02-12</Diagnosedatum>
+                <Lokalisation>OTH</Lokalisation>
+              </Fernmetastase>
+            </Menge_FM>
+            <Histologie Histologie_ID="8594">
+              <Tumor_Histologiedatum Datumsgenauigkeit="E">2021-03-20</Tumor_Histologiedatum>
+              <Histologie_EinsendeNr>N 9391/8</Histologie_EinsendeNr>
+              <Morphologie_ICD_O>
+                <Code>9391/8</Code>
+                <Version>32</Version>
+              </Morphologie_ICD_O>
+              <Morphologie_ICD_O>
+                <Code>8140/3</Code>
+                <Version>32</Version>
+              </Morphologie_ICD_O>
+              <Morphologie_ICD_O_4>
+                <Code>81400/3</Code>
+                <Version>40</Version>
+              </Morphologie_ICD_O_4>
+              <Morphologie_ICD_O_4>
+                <Code>8140A/3</Code>
+                <Version>b6</Version>
+              </Morphologie_ICD_O_4>
+              <Grading>U</Grading>
+            </Histologie>
+            <TNM>
+              <Version>9</Version>
+              <T>1</T>
+              <LV>LV1</LV>
+              <B>B0a</B>
+              <UICC_Stadium>IB3</UICC_Stadium>
+            </TNM>
+            <Menge_Weitere_Klassifikation>
+              <Weitere_Klassifikation>
+                <Datum Datumsgenauigkeit="E">2021-05-18</Datum>
+                <Name>WHO-2016</Name>
+                <Stadium>III</Stadium>
+              </Weitere_Klassifikation>
+            </Menge_Weitere_Klassifikation>
+            <Allgemeiner_Leistungszustand>U</Allgemeiner_Leistungszustand>
+            <Modul_Allgemein>
+              <Studienteilnahme>
+                <NU>N</NU>
+              </Studienteilnahme>
+            </Modul_Allgemein>
+            <Modul_Prostata>
+              <PSA>0.160</PSA>
+              <DatumPSA Datumsgenauigkeit="E">2021-08-26</DatumPSA>
+            </Modul_Prostata>
+            <Modul_DKKR_Tumor>
+              <DKKR_Hauptwohnsitz_bei_Erstdiagnose_in_Deutschland>J</DKKR_Hauptwohnsitz_bei_Erstdiagnose_in_Deutschland>
+              <DKKR_Teilnahme_Therapiestudien>
+                <DKKR_Therapiestudien_Unbekannt_Nein>N</DKKR_Therapiestudien_Unbekannt_Nein>
+              </DKKR_Teilnahme_Therapiestudien>
+            </Modul_DKKR_Tumor>
+          </Verlauf>
+        </Meldung>
+      </Menge_Meldung>
+    </Patient>
+  </Menge_Patient>
+  <Menge_Melder>
+    <Melder ID="N">
+      <Ident_Nummern/>
+    </Melder>
+  </Menge_Melder>
+</oBDS>

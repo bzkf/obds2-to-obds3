@@ -114,6 +114,7 @@ public class SchemaValidator {
     ADT_GEKID_2_2_3("schema/ADT_GEKID_v2.2.3.xsd"),
     OBDS_3_0_3("schema/oBDS_v3.0.3.xsd"),
     OBDS_3_0_4("schema/oBDS_v3.0.4.xsd"),
+    OBDS_3_1_0("schema/oBDS_v3.1.0.xsd"),
     ;
 
     private final String schemaFile;

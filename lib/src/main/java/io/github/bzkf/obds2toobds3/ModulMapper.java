@@ -170,7 +170,7 @@ class ModulMapper {
       var mapped = new DatumNUTyp();
       mapped.setDatum(studienrekrutierung.getDatum());
       if (studienrekrutierung.getNU() != null) {
-        mapped.setNU(DatumNUTyp.NeinOderUnbekannt.fromValue(studienrekrutierung.getNU()));
+        mapped.setNU(NeinOderUnbekannt.fromValue(studienrekrutierung.getNU()));
       }
       result.setStudienteilnahme(mapped);
     }

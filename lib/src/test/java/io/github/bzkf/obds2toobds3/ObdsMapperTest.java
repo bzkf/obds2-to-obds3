@@ -28,6 +28,10 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import de.basisdatensatz.obds.v2.ADTGEKID;
+import de.basisdatensatz.obds.v3.MorphologieICDO4Typ;
+import de.basisdatensatz.obds.v3.MorphologieICDOTyp;
+import de.basisdatensatz.obds.v3.OBDS;
+import java.nio.charset.StandardCharsets;
 import java.util.TimeZone;
 import java.util.function.Consumer;
 import org.junit.jupiter.api.BeforeEach;
@@ -91,6 +95,70 @@ class ObdsMapperTest {
       var obdsV3MappedString = mapper.writeMappedXmlString(obdsv2);
 
       assertThat(obdsV3MappedString).isEqualTo(obdsV3String);
+    }
+
+    @Test
+    void shouldReadAndWriteObds310File() throws Exception {
+      var xml = readTestdata("testdaten/obdsv3_schema-3.1.0.xml");
+
+      var obds = mapper.readValue(xml, OBDS.class);
+
+      assertThat(mapper.writeXmlString(obds)).isEqualTo(xml);
+    }
+
+    @Test
+    void shouldValidateAgainstDeclaredSchemaVersionOnWrite() throws Exception {
+      var obds304 =
+          mapper.readValue(
+              readTestdata("testdaten/obdsv3_verlauf_histologie.xml")
+                  .replace("Schema_Version=\"3.1.0\"", "Schema_Version=\"3.0.4\""),
+              OBDS.class);
+      assertThat(mapper.writeXmlString(obds304)).contains("Schema_Version=\"3.0.4\"");
+
+      // uses elements that don't exist in 3.0.4
+      var obds310 = mapper.readValue(readTestdata("testdaten/obdsv3_schema-3.1.0.xml"), OBDS.class);
+      obds310.setSchemaVersion("3.0.4");
+      assertThrows(SchemaValidatorException.class, () -> mapper.writeXmlString(obds310));
+    }
+
+    @Test
+    void shouldKeepAllMorphologienIfIcdO3AndIcdO4AreInterleaved() throws Exception {
+      // The schema allows both elements in any order
+      var icdO3 = "<Morphologie_ICD_O><Code>%s</Code><Version>32</Version></Morphologie_ICD_O>";
+      var icdO4 = "<Morphologie_ICD_O_4><Code>%s</Code><Version>40</Version></Morphologie_ICD_O_4>";
+      var xml =
+          readTestdata("testdaten/obdsv3_verlauf_histologie.xml")
+              .replaceFirst(
+                  "(?s)<Morphologie_ICD_O>.*</Morphologie_ICD_O>",
+                  icdO3.formatted("8140/3")
+                      + icdO4.formatted("81400/3")
+                      + icdO3.formatted("8500/3")
+                      + icdO4.formatted("85000/3"));
+
+      var histologie =
+          mapper
+              .readValue(xml, OBDS.class)
+              .getMengePatient()
+              .getPatient()
+              .getFirst()
+              .getMengeMeldung()
+              .getMeldung()
+              .getFirst()
+              .getVerlauf()
+              .getHistologie();
+
+      assertThat(histologie.getMorphologieICDO())
+          .extracting(MorphologieICDOTyp::getCode)
+          .containsExactly("8140/3", "8500/3");
+      assertThat(histologie.getMorphologieICDO4())
+          .extracting(MorphologieICDO4Typ::getCode)
+          .containsExactly("81400/3", "85000/3");
+    }
+
+    private String readTestdata(String filename) throws Exception {
+      return new String(
+          getClass().getClassLoader().getResource(filename).openStream().readAllBytes(),
+          StandardCharsets.UTF_8);
     }
 
     @ParameterizedTest
