@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jaxb:bindings jaxb:version="3.0" xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
     xmlns:xs="http://www.w3.org/2001/XMLSchema">
-    <jaxb:bindings schemaLocation="oBDS_v3.0.4.xsd">
+    <jaxb:bindings schemaLocation="oBDS_v3.1.0.xsd">
         <jaxb:bindings node="//xs:element[@name='Geschlecht']/xs:simpleType">
             <jaxb:typesafeEnumClass name="Geschlecht" />
         </jaxb:bindings>
@@ -82,8 +82,7 @@
             node="//xs:complexType[@name='Menge_Genetik_Typ']//xs:element[@name='Genetische_Variante']//xs:element[@name='Auspraegung']/xs:simpleType">
             <jaxb:typesafeEnumClass name="GenetischeVarianteAuspraegung" />
         </jaxb:bindings>
-        <jaxb:bindings
-            node="//xs:complexType[@name='Datum_NU_Typ']//xs:element[@name='NU']/xs:simpleType">
+        <jaxb:bindings node="//xs:simpleType[@name='NU_Typ']">
             <jaxb:typesafeEnumClass name="NeinOderUnbekannt" />
         </jaxb:bindings>
     </jaxb:bindings>

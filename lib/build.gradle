@@ -32,6 +32,7 @@ repositories {
 
 ext {
     jaxbTargetDir = file('src/generated/java')
+    xjcSchemaDir = layout.buildDirectory.dir('xjc-schema').get().asFile
 }
 
 sourceSets {
@@ -79,6 +80,28 @@ tasks.register('xsd2java') {
     doLast {
         jaxbTargetDir.mkdirs()
 
+        // Histologie_Typ contains a repeating choice of Morphologie_ICD_O and Morphologie_ICD_O_4.
+        // XJC would generate a single List<Object> annotated with @XmlElements for it, which Jackson
+        // writes using the property name instead of the element names. Generate the classes from a
+        // copy of the schema having two separate lists. Any such output is still valid according to
+        // the original schema, which remains in use for validation.
+        xjcSchemaDir.mkdirs()
+        def histologieChoice = ~('<xs:choice minOccurs="0" maxOccurs="5">\\s*' +
+                '<xs:element name="Morphologie_ICD_O" type="Morphologie_ICD_O_Typ"/>\\s*' +
+                '<xs:element name="Morphologie_ICD_O_4" type="Morphologie_ICD_O_4_Typ"/>\\s*' +
+                '</xs:choice>')
+        def obdsSchema = file('src/main/resources/schema/oBDS_v3.1.0.xsd').getText('UTF-8')
+        if (obdsSchema.findAll(histologieChoice).size() != 1) {
+            throw new GradleException('Expected exactly one repeating Morphologie choice in oBDS schema')
+        }
+        new File(xjcSchemaDir, 'oBDS_v3.1.0.xsd').setText(obdsSchema.replaceFirst(histologieChoice,
+                '<xs:element name="Morphologie_ICD_O" type="Morphologie_ICD_O_Typ" minOccurs="0" maxOccurs="5"/>' +
+                '<xs:element name="Morphologie_ICD_O_4" type="Morphologie_ICD_O_4_Typ" minOccurs="0" maxOccurs="5"/>'),
+                'UTF-8')
+        // the bindings reference the schema by relative path
+        new File(xjcSchemaDir, 'oBDS_v3.1.0.bindings.xjb').bytes =
+                file('src/main/resources/schema/oBDS_v3.1.0.bindings.xjb').bytes
+
         ant.taskdef(name: 'xjc', classname: 'com.sun.tools.xjc.XJCTask', classpath: configurations.xsd2java.asPath)
         ant.jaxbTargetDir = jaxbTargetDir
 
@@ -93,8 +116,8 @@ tasks.register('xsd2java') {
         ant.xjc(
                 destdir: "${jaxbTargetDir}",
                 package: 'de.basisdatensatz.obds.v3',
-                schema: 'src/main/resources/schema/oBDS_v3.0.4.xsd',
-                binding: 'src/main/resources/schema/oBDS_v3.0.4.bindings.xjb',
+                schema: "${xjcSchemaDir}/oBDS_v3.1.0.xsd",
+                binding: "${xjcSchemaDir}/oBDS_v3.1.0.bindings.xjb",
         )
 
     }

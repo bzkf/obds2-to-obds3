@@ -28,6 +28,7 @@ import com.fasterxml.jackson.annotation.JsonInclude;
 import de.basisdatensatz.obds.v2.ADTGEKID;
 import de.basisdatensatz.obds.v3.OBDS;
 import java.text.SimpleDateFormat;
+import java.util.List;
 import java.util.Objects;
 import java.util.Optional;
 import java.util.TimeZone;
@@ -48,6 +49,10 @@ public class ObdsMapper {
           .addModule(new PlainDateModule())
           .disable(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY)
           .enable(SerializationFeature.INDENT_OUTPUT)
+          // Morphologie_ICD_O and Morphologie_ICD_O_4 may alternate. Without merging, each new run
+          // of
+          // an element would replace the values read before.
+          .withConfigOverride(List.class, override -> override.setMergeable(true))
           .changeDefaultPropertyInclusion(
               incl -> incl.withValueInclusion(JsonInclude.Include.NON_EMPTY))
           .build();
@@ -161,7 +166,8 @@ public class ObdsMapper {
     if (!this.disableSchemaValidation && ADTGEKID.class == clazz) {
       SchemaValidator.isValid(str, SchemaValidator.SchemaVersion.ADT_GEKID_2_2_3);
     } else if (!this.disableSchemaValidation && OBDS.class == clazz) {
-      SchemaValidator.isValid(str, SchemaValidator.SchemaVersion.OBDS_3_0_4);
+      // oBDS 3.1.0 only adds to 3.0.4, so its schema accepts messages of both versions
+      SchemaValidator.isValid(str, SchemaValidator.SchemaVersion.OBDS_3_1_0);
     }
 
     if (clazz == ADTGEKID.class || clazz == OBDS.class) {
@@ -182,12 +188,18 @@ public class ObdsMapper {
             System.lineSeparator(),
             xmlString.replace("<oBDS ", "<oBDS xmlns=\"http://www.basisdatensatz.de/oBDS/XML\" "));
 
-    if (this.disableSchemaValidation
-        || SchemaValidator.isValid(result, SchemaValidator.SchemaVersion.OBDS_3_0_4)) {
+    if (this.disableSchemaValidation || SchemaValidator.isValid(result, schemaVersionOf(obj))) {
       return result;
     }
 
     throw new SchemaValidatorException("Cannot validate result using oBDS schema");
+  }
+
+  private static SchemaValidator.SchemaVersion schemaVersionOf(OBDS obds) {
+    return switch (obds.getSchemaVersion()) {
+      case "3.0.5", "3.1.0" -> SchemaValidator.SchemaVersion.OBDS_3_1_0;
+      case null, default -> SchemaValidator.SchemaVersion.OBDS_3_0_4;
+    };
   }
 
   public static class Builder {
