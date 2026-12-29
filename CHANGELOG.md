@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.26](https://github.com/bzkf/obds2-to-obds3/compare/v0.1.25...v0.1.26) (2026-12-29)
+
+
+### Features
+
+* updated to obds 3.1.0 schema ([#153](https://github.com/bzkf/obds2-to-obds3/issues/153)) ([26966c4](https://github.com/bzkf/obds2-to-obds3/commit/26966c41f51ceb9b5156c52e459de9ade3b42aa5))
+
 ## [0.1.25](https://github.com/bzkf/obds2-to-obds3/compare/v0.1.24...v0.1.25) (2026-11-07)
 
 
