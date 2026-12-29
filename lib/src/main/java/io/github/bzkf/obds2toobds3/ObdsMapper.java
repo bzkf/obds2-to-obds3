@@ -103,7 +103,7 @@ public class ObdsMapper {
             "ADT_GEKID element 'Menge_Melder' must not be null - required for oBDS v3");
 
     OBDS obds = new OBDS();
-    obds.setSchemaVersion("3.0.4");
+    obds.setSchemaVersion("3.1.0");
 
     // In oBDSv2 nicht so definiert
     // Letztes Meldedatum aus oBDSv2 Menge_Meldung?

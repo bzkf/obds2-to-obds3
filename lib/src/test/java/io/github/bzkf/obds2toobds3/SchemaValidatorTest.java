@@ -68,8 +68,6 @@ class SchemaValidatorTest {
   void shouldValidateCorrectV3Testdata(String filename) throws Exception {
     var xmlString =
         new String(getClass().getClassLoader().getResource(filename).openStream().readAllBytes());
-    assertThat(SchemaValidator.isValid(xmlString, SchemaValidator.SchemaVersion.OBDS_3_0_4))
-        .isTrue();
     assertThat(SchemaValidator.isValid(xmlString, SchemaValidator.SchemaVersion.OBDS_3_1_0))
         .isTrue();
   }
@@ -84,7 +82,7 @@ class SchemaValidatorTest {
         assertThrows(
                 SchemaValidatorException.class,
                 () -> {
-                  SchemaValidator.isValid(xmlString, SchemaValidator.SchemaVersion.OBDS_3_0_4);
+                  SchemaValidator.isValid(xmlString, SchemaValidator.SchemaVersion.OBDS_3_1_0);
                 })
             .getCause();
 
@@ -94,7 +92,7 @@ class SchemaValidatorTest {
   @Test
   void shouldReturnRegExpPattern() {
     var x =
-        SchemaValidator.regexpPattern("datatypeCtrimmed", SchemaValidator.SchemaVersion.OBDS_3_0_4);
+        SchemaValidator.regexpPattern("datatypeCtrimmed", SchemaValidator.SchemaVersion.OBDS_3_1_0);
     assertThat(x).isPresent();
   }
 }

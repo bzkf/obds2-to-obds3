@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <jaxb:bindings jaxb:version="3.0" xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
-    xmlns:xs="http://www.w3.org/2001/XMLSchema">
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:simplify="urn:jaxb.jvnet.org:plugin:simplify"
+    jaxb:extensionBindingPrefixes="simplify">
     <jaxb:bindings schemaLocation="oBDS_v3.1.0.xsd">
         <jaxb:bindings node="//xs:element[@name='Geschlecht']/xs:simpleType">
             <jaxb:typesafeEnumClass name="Geschlecht" />
@@ -84,6 +86,13 @@
         </jaxb:bindings>
         <jaxb:bindings node="//xs:simpleType[@name='NU_Typ']">
             <jaxb:typesafeEnumClass name="NeinOderUnbekannt" />
+        </jaxb:bindings>
+        <!-- The repeating choice of Morphologie_ICD_O and Morphologie_ICD_O_4 would be generated as a
+             single List<Object> with @XmlElements, which Jackson doesn't write correctly.
+             Generate one typed list per element instead. -->
+        <jaxb:bindings
+            node="//xs:complexType[@name='Histologie_Typ']//xs:choice[xs:element[@name='Morphologie_ICD_O']]">
+            <simplify:as-element-property />
         </jaxb:bindings>
     </jaxb:bindings>
 </jaxb:bindings>

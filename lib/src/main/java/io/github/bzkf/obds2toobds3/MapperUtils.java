@@ -241,7 +241,7 @@ class MapperUtils {
    * @return String mit entfernten unerlaubten Zeichen oder empty Optional
    */
   public static Optional<String> trimToMatchDatatype(String datatypeName, String string) {
-    return SchemaValidator.regexpPattern(datatypeName, SchemaValidator.SchemaVersion.OBDS_3_0_4)
+    return SchemaValidator.regexpPattern(datatypeName, SchemaValidator.SchemaVersion.OBDS_3_1_0)
         .map(pattern -> string.replaceAll(String.format("[^%s]", pattern.pattern()), ""));
   }
 

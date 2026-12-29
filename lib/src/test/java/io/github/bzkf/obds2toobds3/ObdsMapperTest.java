@@ -107,6 +107,21 @@ class ObdsMapperTest {
     }
 
     @Test
+    void shouldValidateAgainstDeclaredSchemaVersionOnWrite() throws Exception {
+      var obds304 =
+          mapper.readValue(
+              readTestdata("testdaten/obdsv3_verlauf_histologie.xml")
+                  .replace("Schema_Version=\"3.1.0\"", "Schema_Version=\"3.0.4\""),
+              OBDS.class);
+      assertThat(mapper.writeXmlString(obds304)).contains("Schema_Version=\"3.0.4\"");
+
+      // uses elements that don't exist in 3.0.4
+      var obds310 = mapper.readValue(readTestdata("testdaten/obdsv3_schema-3.1.0.xml"), OBDS.class);
+      obds310.setSchemaVersion("3.0.4");
+      assertThrows(SchemaValidatorException.class, () -> mapper.writeXmlString(obds310));
+    }
+
+    @Test
     void shouldKeepAllMorphologienIfIcdO3AndIcdO4AreInterleaved() throws Exception {
       // The schema allows both elements in any order
       var icdO3 = "<Morphologie_ICD_O><Code>%s</Code><Version>32</Version></Morphologie_ICD_O>";
